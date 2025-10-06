@@ -42,7 +42,7 @@ def get_prompt_template(subject, style):
 def generate_response(user_input, subject, style, memory):
     client = ChatOpenAI(
         # 使用练习密钥"OPENAI_API_KEY"
-        api_key=st.secrets[OPENAI_API_KEY],
+        api_key=st.secrets["OPENAI_API_KEY"],
         # 使用的模型 deepseek-chat
         model="deepseek-chat",
         # 指定Deepseek的API服务地址
@@ -74,4 +74,5 @@ if user_input:
     # 将AI生成的回复显示在聊天界面
     st.chat_message("assistant").write(response)
     # 将AI生成的回复添加到会话状态的消息列表中，以便下一轮对话时能够显示
+
     st.session_state["messages"].append({"role": "assistant", "content": response})
